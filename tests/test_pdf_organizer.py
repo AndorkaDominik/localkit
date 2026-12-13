@@ -1,8 +1,8 @@
 import tempfile
-from pathlib import Path
 import unittest
+from pathlib import Path
 
-from pdf_organizer import PDFAssembly, fitz
+from toolbox.features.pdf_assembly import PDFAssembly, fitz
 
 
 @unittest.skipIf(fitz is None, "PyMuPDF is required")
@@ -80,8 +80,9 @@ class PDFAssemblyTests(unittest.TestCase):
             self.model.add(invalid)
         encrypted = self.folder / "encrypted.pdf"
         with fitz.open(self.folder / "first.pdf") as source:
-            source.save(encrypted, encryption=fitz.PDF_ENCRYPT_AES_256,
-                        owner_pw="owner", user_pw="secret")
+            source.save(
+                encrypted, encryption=fitz.PDF_ENCRYPT_AES_256, owner_pw="owner", user_pw="secret"
+            )
         with self.assertRaisesRegex(ValueError, "password"):
             self.model.add(encrypted)
         self.assertEqual(self.model.pages, before)
@@ -95,8 +96,10 @@ class PDFAssemblyTests(unittest.TestCase):
         with self.assertRaises(IndexError):
             self.model.export(destination)
         self.assertEqual(destination.read_bytes(), b"existing contents")
-        self.assertEqual(sorted(path.name for path in self.folder.iterdir()),
-                         ["existing.pdf", "first.pdf", "second.pdf"])
+        self.assertEqual(
+            sorted(path.name for path in self.folder.iterdir()),
+            ["existing.pdf", "first.pdf", "second.pdf"],
+        )
 
 
 if __name__ == "__main__":

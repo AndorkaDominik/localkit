@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "the-toolbox-desktop"
+version = "0.1.0"
+description = "A desktop workspace for compressing media, organizing PDFs and downloading video."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ttkbootstrap==2.2.8",
+    "Pillow>=10,<14",
+    "PyMuPDF",
+    "yt-dlp",
+    "tkinterdnd2",
+]
+
+[project.gui-scripts]
+toolbox = "toolbox.app:main"
+
+[project.optional-dependencies]
+dev = ["ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

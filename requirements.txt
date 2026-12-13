@@ -1,0 +1,2 @@
+# Dependencies are declared in pyproject.toml. Install this checkout in editable mode.
+-e .
